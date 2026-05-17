@@ -1,0 +1,8 @@
+crewai[google-genai]
+langchain
+langchain-community
+duckduckgo-search
+ddgs
+streamlit
+python-dotenv
+numpy
