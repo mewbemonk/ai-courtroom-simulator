@@ -10,7 +10,7 @@ crew = Crew(
     agents=[case_analyst_agent,hunter_agent,client_lawyer,opposition_lawyer,judge_agent],
     verbose=True,
     memory=True,
-    cache=True,
+    cache=False,
     process=Process.sequential
 )
 

@@ -1,102 +1,217 @@
-VerdictCrew — AI Multi-Agent Legal Courtroom Simulator
+# ⚖️ AI Courtroom Simulator
 
-A CrewAI-powered system that simulates a full courtroom — from case analysis to final judicial verdict — using specialized AI agents working in sequence.
+AI Courtroom Simulator is a powerful multi-agent legal reasoning system built using CrewAI.  
+It simulates a complete courtroom workflow — from case analysis to final judicial opinion — using specialized AI agents working collaboratively.
 
+The system helps analyze legal cases, research precedents, generate defense and opposition arguments, and produce a final judicial evaluation report.
 
-What It Does
-VerdictCrew takes a raw case description as input and runs it through five specialized legal AI agents:
+---
 
-Case Analyst — Extracts facts, timeline, parties, evidence, and applicable IPC sections
-Precedent Hunter — Searches for similar past judgments and relevant legal provisions
-Defense Counsel — Builds the strongest possible legal argument for the client
-Opposition Counsel — Attacks the defense, finds loopholes, presents counter-arguments
-Judge — Evaluates both sides objectively and delivers a final judicial opinion
+# 🚀 Features
 
-The result is a complete courtroom strategy report — before you ever walk into a courtroom.
+✅ Multi-Agent Legal Workflow  
+✅ AI-Based Case Analysis  
+✅ Legal Precedent Research  
+✅ Defense & Opposition Argument Generation  
+✅ Final Judicial Opinion Simulation  
+✅ Streamlit Web Interface  
+✅ Sequential Agent Collaboration  
+✅ Real-Time Web Search using DuckDuckGo  
 
-Project Structure
-verdictcrew/
-├── agents.py        # All 5 agent definitions with roles, goals, backstories
-├── tasks.py         # Task definitions with context chaining
-├── tools.py         # DuckDuckGo search tool for precedent research
-├── main.py          # Crew assembly and kickoff
-├── .env             # API keys (not committed)
+---
+
+# 🧠 AI Agents
+
+The simulator contains 5 specialized AI agents:
+
+| Agent | Responsibility |
+|---|---|
+| 👨‍⚖️ Case Analyst | Extracts facts, evidence, timeline, IPC sections |
+| 🔍 Legal Hunter | Searches similar judgments and legal precedents |
+| 🛡️ Defense Lawyer | Builds strong legal defense arguments |
+| ⚔️ Opposition Lawyer | Attacks defense and finds loopholes |
+| 🏛️ Judge | Evaluates both sides and delivers final opinion |
+
+---
+
+# 📂 Project Structure
+
+```bash
+ai-courtroom-simulator/
+│
+├── LLM/
+│   ├── case_analyst_agent_llm.py
+│   ├── client_lawyer_llm.py
+│   ├── hunter_agent_llm.py
+│   ├── judge_agent_llm.py
+│   └── opposition_lawyer_llm.py
+│
+├── agents.py
+├── tasks.py
+├── tools.py
+├── app.py
+├── crew.py
 ├── requirements.txt
+├── .env
 └── README.md
+```
 
-Agents
-AgentRoleLLMToolsCase AnalystExtracts structured facts from the caseGemini 2.5 FlashNonePrecedent HunterFinds similar judgments and IPC sectionsGemini 2.5 FlashDuckDuckGo SearchDefense CounselBuilds courtroom arguments for the clientGemini 2.5 FlashNoneOpposition CounselAttacks defense arguments aggressivelyGemini 2.5 FlashNoneJudgeDelivers final unbiased judicial opinionGemini 2.5 FlashNone
+---
 
-Tech Stack
+# ⚙️ Tech Stack
 
-CrewAI — Multi-agent orchestration
-Gemini 2.5 Flash — LLM for all agents
-LangChain DuckDuckGo — Web search for legal precedents
-Python 3.10+
-python-dotenv — Environment variable management
+- **CrewAI** → Multi-agent orchestration
+- **Gemini 2.5 Flash** → LLM for agents
+- **LangChain** → Tool integration
+- **DuckDuckGo Search** → Legal research
+- **Streamlit** → Frontend UI
+- **Python** → Backend logic
 
+---
 
-Setup
-1. Clone the repository
-bashgit clone https://github.com/mewbemonk/ai-courtroom-simulator.git
-cd verdictcrew
-2. Create and activate a virtual environment
-bashpython -m venv venv
-source venv/bin/activate      # macOS/Linux
-venv\Scripts\activate         # Windows
-3. Install dependencies
-bashpip install -r requirements.txt
-4. Configure environment variables
-Create a .env file in the root directory:
-envGOOGLE_API_KEY=your_google_api_key_here
-Get your Gemini API key from Google AI Studio.
+# 🛠️ Installation
 
-Usage
-bashpython main.py
-You will be prompted to enter your case:
-Enter your case: A shopkeeper in Mumbai was accused of selling adulterated food items...
-The crew will run sequentially and print each agent's output. The final report from the Judge agent contains the complete legal strategy analysis.
+## 1️⃣ Clone Repository
 
-Output
-Each agent produces a structured professional report:
+```bash
+git clone https://github.com/mewbemonk/ai-courtroom-simulator.git
 
-Case Analyst → Case summary, timeline, parties, evidence gaps, IPC sections
-Precedent Hunter → Similar cases, court names, judicial reasoning, relevance scores
-Defense Counsel → Core strategy, arguments, favorable precedents, strength assessment
-Opposition Counsel → Counter-arguments, contradictions, adverse precedents, risks
-Judge → Final verdict opinion, risk analysis, probable outcome
+cd ai-courtroom-simulator
+```
 
+---
 
-Requirements
+## 2️⃣ Create Virtual Environment
+
+### Windows
+
+```bash
+python -m venv venv
+
+venv\Scripts\activate
+```
+
+### macOS/Linux
+
+```bash
+python3 -m venv venv
+
+source venv/bin/activate
+```
+
+---
+
+## 3️⃣ Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+# 🔑 Environment Variables
+
+Create a `.env` file in the root directory:
+
+```env
+API_KEY_1=your_api_key
+API_KEY_2=your_api_key
+API_KEY_3=your_api_key
+API_KEY_4=your_api_key
+API_KEY_5=your_api_key
+```
+
+---
+
+# ▶️ Run Application
+
+```bash
+streamlit run app.py
+```
+
+---
+
+# 💻 How It Works
+
+1. User enters case details
+2. Case Analyst extracts legal facts
+3. Hunter Agent researches precedents
+4. Defense Lawyer builds legal defense
+5. Opposition Lawyer attacks defense
+6. Judge evaluates both sides
+7. Final courtroom-style report is generated
+
+---
+
+# 📄 Example Input
+
+```text
+A businessman in Pune accused his partner of financial fraud under IPC 420.
+The complainant alleges ₹10 lakh loss due to fake investment promises.
+```
+
+---
+
+# 📑 Output Includes
+
+✅ Case Summary  
+✅ Timeline of Events  
+✅ IPC Sections  
+✅ Similar Court Judgments  
+✅ Supporting & Opposing Arguments  
+✅ Legal Risks  
+✅ Final Judicial Opinion  
+
+---
+
+# 📦 Requirements
+
+```txt
 crewai
-crewai-tools
+langchain
 langchain-community
 google-generativeai
-python-dotenv
 duckduckgo-search
-Install all at once:
-bashpip install crewai crewai-tools langchain-community google-generativeai python-dotenv duckduckgo-search
+streamlit
+python-dotenv
+numpy
+```
 
-Known Limitations
+---
 
-Web search depends on DuckDuckGo availability — results may vary
-Legal output is AI-generated and should not be used as actual legal advice
-Gemini API rate limits may slow down processing on large case inputs
-Currently supports English language input only
+# ⚠️ Known Limitations
 
+- Gemini API free-tier rate limits
+- Web search quality depends on DuckDuckGo
+- AI-generated legal analysis may contain inaccuracies
+- Not a substitute for professional legal advice
 
-Roadmap
+---
 
- Add structured PDF report export
- Support Hindi and Marathi case input
- Integrate IndianKanoon API for accurate precedent retrieval
- Switch to Process.hierarchical with a dedicated Manager Agent
- Add a Streamlit or FastAPI frontend
- Add Pydantic output schemas for structured agent responses
+# 🛣️ Future Improvements
 
+- PDF Export
+- Voice-Based Courtroom Simulation
+- Indian Kanoon Integration
+- Multi-Language Support
+- FastAPI Backend
+- Structured JSON Outputs
+- Database Support
+- Real-Time Legal Citation Engine
 
-Disclaimer
-VerdictCrew is an educational and research tool. The output generated by AI agents does not constitute legal advice. Always consult a qualified legal professional for actual legal matters.
+---
 
-Author
-Built by RISHABH PANDEY
+# ⚖️ Disclaimer
+
+AI Courtroom Simulator is intended for educational and research purposes only.
+
+The generated legal analysis does not constitute professional legal advice.  
+Always consult a qualified legal professional for real legal matters.
+
+---
+
+# 👨‍💻 Author
+
+**Rishabh Pandey**
+
+Built using CrewAI + Streamlit 🚀

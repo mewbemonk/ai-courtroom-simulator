@@ -1,5 +1,8 @@
+import os
+os.environ["LITELLM_DISABLE_MESSAGE_CACHE"] = "True"
+
 import streamlit as st
-from crewai import Crew
+from crewai import Crew, Process
 
 from agents import (
     case_analyst_agent,
@@ -23,51 +26,9 @@ from tasks import (
 # =========================
 
 st.set_page_config(
-    page_title="VerdictCrew AI Courtroom Simulator",
+    page_title="AI Courtroom Simulator",
     page_icon="⚖️",
     layout="wide"
-)
-
-
-# =========================
-# CUSTOM CSS
-# =========================
-
-st.markdown(
-    """
-    <style>
-
-    .main {
-        background-color: #0f172a;
-    }
-
-    .title {
-        font-size: 45px;
-        font-weight: bold;
-        color: white;
-        text-align: center;
-        margin-bottom: 10px;
-    }
-
-    .subtitle {
-        font-size: 18px;
-        color: #cbd5e1;
-        text-align: center;
-        margin-bottom: 30px;
-    }
-
-    .report-box {
-        background-color: #111827;
-        padding: 20px;
-        border-radius: 15px;
-        border: 1px solid #374151;
-        color: white;
-        margin-top: 20px;
-    }
-
-    </style>
-    """,
-    unsafe_allow_html=True
 )
 
 
@@ -75,14 +36,9 @@ st.markdown(
 # HEADER
 # =========================
 
-st.markdown(
-    '<div class="title">⚖️ AI_COURTROOM_SIMULATOR</div>',
-    unsafe_allow_html=True
-)
-
-st.markdown(
-    '<div class="subtitle">AI Multi-Agent Courtroom Simulator & Legal Strategy Advisor</div>',
-    unsafe_allow_html=True
+st.title("⚖️ AI Courtroom Simulator")
+st.write(
+    "Multi-Agent Legal Simulation System using CrewAI 🚀"
 )
 
 
@@ -92,98 +48,72 @@ st.markdown(
 
 with st.sidebar:
 
-    st.title("⚙️ Settings")
+    st.header("👨‍⚖️ Active Agents")
 
-    st.markdown("### 👨‍⚖️ Active Agents")
+    st.success("✅ Case Analyst")
+    st.success("✅ Legal Hunter")
+    st.success("✅ Defense Lawyer")
+    st.success("✅ Opposition Lawyer")
+    st.success("✅ Judge")
 
-    st.markdown("✅ Case Analyst")
-    st.markdown("✅ Legal Hunter")
-    st.markdown("✅ Defense Lawyer")
-    st.markdown("✅ Opposition Lawyer")
-    st.markdown("✅ Judge Agent")
+    st.divider()
 
-    st.markdown("---")
-
-    if st.button("🗑️ Clear Conversation"):
-
-        st.session_state.messages = []
-        st.session_state.full_case = ""
-
-        st.rerun()
-
-
-# =========================
-# SESSION STATE
-# =========================
-
-if "messages" not in st.session_state:
-    st.session_state.messages = []
-
-if "full_case" not in st.session_state:
-    st.session_state.full_case = ""
+    st.info(
+        """
+        This AI system:
+        - Analyzes legal cases
+        - Finds precedents
+        - Builds defense strategy
+        - Creates opposition arguments
+        - Gives judicial opinion
+        """
+    )
 
 
 # =========================
-# DISPLAY CHAT
+# INPUT
 # =========================
 
-for message in st.session_state.messages:
+case_input = st.text_area(
+    "📝 Enter Complete Case Details",
+    height=250,
+    placeholder="""
+Example:
 
-    with st.chat_message(message["role"]):
-        st.markdown(message["content"])
-
-
-# =========================
-# CHAT INPUT
-# =========================
-
-user_input = st.chat_input(
-    "Describe your case, evidence, FIR details, or add more information..."
+FIR filed under IPC 420.
+Accused allegedly took ₹5 lakh and failed to deliver promised services.
+Complainant claims fraud and cheating.
+Incident happened in Pune in 2023.
+"""
 )
 
 
 # =========================
-# HANDLE USER INPUT
+# BUTTON
 # =========================
 
-if user_input:
+if st.button("⚖️ Start Courtroom Simulation"):
 
-    # Store user message
-    st.session_state.messages.append(
-        {
-            "role": "user",
-            "content": user_input
-        }
-    )
+    if case_input:
 
-    # Display user message
-    with st.chat_message("user"):
-        st.markdown(user_input)
+        with st.status(
+            "⚖️ AI Courtroom Simulation Running...",
+            expanded=True
+        ) as status:
 
-    # Append to master case context
-    st.session_state.full_case += f"\n{user_input}"
-
-
-
-    # =========================
-    # RUN CREW
-    # =========================
-
-    with st.chat_message("assistant"):
-
-        with st.spinner("⚖️ AI courtroom simulation running..."):
+            st.write("📂 Case Analyst is examining facts...")
+            st.write("🔍 Legal Hunter is researching precedents...")
+            st.write("🛡️ Defense Lawyer is building arguments...")
+            st.write("⚔️ Opposition Lawyer is preparing counter arguments...")
+            st.write("👨‍⚖️ Judge is evaluating both sides...")
 
             try:
 
-                crew = Crew(
+                # =========================
+                # CREW SETUP
+                # =========================
 
-                    tasks=[
-                        case_analyst_agent_task,
-                        hunter_agent_task,
-                        client_lawyer_task,
-                        opposition_lawyer_task,
-                        judge_agent_task
-                    ],
+                crew = Crew(
 
                     agents=[
                         case_analyst_agent,
@@ -193,68 +123,57 @@ if user_input:
                         judge_agent
                     ],
 
+                    tasks=[
+                        case_analyst_agent_task,
+                        hunter_agent_task,
+                        client_lawyer_task,
+                        opposition_lawyer_task,
+                        judge_agent_task
+                    ],
+
                     verbose=True,
-                    memory=True,
-                    cache=True
+                    memory=False,
+                    cache=False,
+                    process=Process.sequential
                 )
 
+
+                # =========================
+                # RUN CREW
+                # =========================
 
                 result = crew.kickoff(
                     inputs={
-                        "topic": st.session_state.full_case
+                        "topic": case_input
                     }
                 )
-
 
                 result_text = str(result)
 
-
-                st.markdown(
-                    f"""
-                    <div class="report-box">
-                    {result_text}
-                    </div>
-                    """,
-                    unsafe_allow_html=True
+                status.update(
+                    label="✅ Simulation Completed!",
+                    state="complete"
                 )
 
+                # =========================
+                # OUTPUT
+                # =========================
 
-                # Save assistant response
-                st.session_state.messages.append(
-                    {
-                        "role": "assistant",
-                        "content": result_text
-                    }
-                )
+                st.success("Courtroom Simulation Completed 🎉")
 
+                st.markdown("## 📄 Final Legal Report")
+
+                st.markdown(result_text)
+
+                # Raw Output
+                with st.expander("🔍 Show Raw Output"):
+
+                    st.write(result_text)
 
             except Exception as e:
 
-                error_msg = f"❌ Error: {str(e)}"
+                st.error(f"❌ Error: {str(e)}")
 
-                st.error(error_msg)
+    else:
 
-                st.session_state.messages.append(
-                    {
-                        "role": "assistant",
-                        "content": error_msg
-                    }
-                )
-
-
-# =========================
-# FOOTER
-# =========================
-
-st.markdown("---")
-
-st.markdown(
-    """
-    <center>
-        <p style='color:gray;'>
-            AI_COURTROOM_SIMULATOR • AI Courtroom Simulation System • Built with CrewAI + Streamlit
-        </p>
-    </center>
-    """,
-    unsafe_allow_html=True
-)
+        st.warning("⚠️ Please enter case details.")

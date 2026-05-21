@@ -5,4 +5,3 @@ duckduckgo-search
 ddgs
 streamlit
 python-dotenv
-numpy

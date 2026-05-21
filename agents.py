@@ -1,16 +1,9 @@
-from crewai import Agent,Task,LLM
-import os
-from dotenv import load_dotenv
-
-load_dotenv()
-
-
-llm = LLM(
-    model="gemini/gemini-2.5-flash",
-    api_key=os.getenv("GOOGLE_API_KEY"),
-    temperature=0.1
-)
-
+from crewai import Agent
+from LLM.case_analyst_agent_llm import case_analyst_agent_llm
+from LLM.client_lawyer_llm import client_lawyer_llm
+from LLM.hunter_agent_llm import hunter_agent_llm
+from LLM.judge_agent_llm import judge_agent_llm
+from LLM.opposition_lawyer_llm import opposition_lawyer_llm
 
 # =========================
 # CASE ANALYST AGENT
@@ -54,7 +47,7 @@ Your responsibility is to create a clean, accurate, and court-ready case underst
 for downstream legal agents.
 """,
 
-    llm=llm,
+    llm=case_analyst_agent_llm,
     verbose=True,
     memory=True
 )
@@ -96,7 +89,7 @@ You have deep expertise in:
 You are known for discovering strong precedents that significantly influence courtroom outcomes.
 """,
 
-    llm=llm,
+    llm=hunter_agent_llm,
     memory=True,
     verbose=True
 )
@@ -142,7 +135,7 @@ You are respected for:
 You approach every case strategically and professionally.
 """,
 
-    llm=llm,
+    llm=client_lawyer_llm,
     memory=True,
     verbose=True
 )
@@ -186,7 +179,7 @@ You are known for:
 You never accept arguments at face value and rigorously test every legal claim.
 """,
 
-    llm=llm,
+    llm=opposition_lawyer_llm,
     memory=True,
     verbose=True
 )
@@ -236,7 +229,7 @@ You are respected for:
 You believe judgments must rely strictly on facts, evidence, precedent, and law.
 """,
 
-    llm=llm,
+    llm=judge_agent_llm,
     verbose=True,
     memory=True
 )
