@@ -1,5 +1,5 @@
 from crewai import Task
-from agents import case_analyst_agent,hunter_agent,client_lawyer,opposition_lawyer,judge_agent
+from agents import case_analyst_agent,client_lawyer,opposition_lawyer,judge_agent
 from tools import search_tool
 
 
@@ -47,45 +47,6 @@ The output must be clear, structured, concise, and professionally formatted.
 )
 
 
-hunter_agent_task = Task(
-    description=
-    
-    '''
-    Case Details:
-{topic}
-you are a hunter task which research and identify previous similar court cases, judicial precedents, relevant ipc/crpc sections and verdicts related to obtained case context. you have to find supporting and opposing judgments with proper legal reasoning
-
-Your responsibilities:
-- Find similar court cases and judgments
-- Identify relevant IPC/CrPC/legal provisions
-- Analyze verdicts from similar cases
-- Summarize judicial reasoning
-- Identify judgments that support or weaken the case
-- Prioritize highly relevant precedents
-
-Focus only on legally relevant and realistic judicial references.
-''',
-    expected_output='''
-it gives complete legal research report including similar cases, court names, relevant legal sections, important precedents, judicial reasoning, supporting judgments, opposing judgments and relevance analysis in professional format
-
-A professional legal precedent research report containing:
-
-1. Relevant Similar Cases
-2. Court Names
-3. Applicable Legal Sections
-4. Summary of Judgments
-5. Judicial Reasoning
-6. Important Legal Principles
-7. Strong Supporting Precedents
-8. Potentially Harmful Precedents
-9. Relevance Score for Each Case
-The output must be structured, concise, and suitable for courtroom preparation.
-''',
-    agent=hunter_agent,
-    tools=[search_tool],
-    context=[case_analyst_agent_task]
-
-)
 
 
 client_lawyer_task = Task(
@@ -123,7 +84,7 @@ The report must be detailed, logical, persuasive, and professionally formatted.
 ''',
     agent=client_lawyer,
     tools=[],
-    context=[hunter_agent_task]
+    context=[]
 
 )
 
@@ -163,7 +124,7 @@ The report must be analytical, legally sound, and professionally structured.
 ''',
     agent=opposition_lawyer,
     tools=[],
-    context=[client_lawyer_task,hunter_agent_task]
+    context=[client_lawyer_task]
 
 )
 
@@ -206,7 +167,6 @@ The report must be unbiased, professional, structured, and written in formal jud
 ''',
     agent=judge_agent,
     tools=[],
-    context=[case_analyst_agent_task,hunter_agent_task,client_lawyer_task,opposition_lawyer_task]
+    context=[client_lawyer_task,opposition_lawyer_task]
 
 )
-

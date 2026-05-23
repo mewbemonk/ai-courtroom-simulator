@@ -1,0 +1,10 @@
+crewai==0.141.0
+litellm==1.72.6
+langchain
+langchain-community
+duckduckgo-search
+ddgs
+streamlit
+python-dotenv
+groq
+pydantic

@@ -1,12 +1,15 @@
 import os
-os.environ["LITELLM_DISABLE_MESSAGE_CACHE"] = "True"
+
+os.environ["OTEL_SDK_DISABLED"] = "true"
+os.environ["CREWAI_DISABLE_TELEMETRY"] = "true"
+os.environ["LITELLM_DISABLE_MESSAGE_LOGGING"] = "true"
+
 
 import streamlit as st
 from crewai import Crew, Process
 
 from agents import (
     case_analyst_agent,
-    hunter_agent,
     client_lawyer,
     opposition_lawyer,
     judge_agent
@@ -14,7 +17,6 @@ from agents import (
 
 from tasks import (
     case_analyst_agent_task,
-    hunter_agent_task,
     client_lawyer_task,
     opposition_lawyer_task,
     judge_agent_task
@@ -117,7 +119,7 @@ if st.button("⚖️ Start Courtroom Simulation"):
 
                     agents=[
                         case_analyst_agent,
-                        hunter_agent,
+                        
                         client_lawyer,
                         opposition_lawyer,
                         judge_agent
@@ -125,7 +127,6 @@ if st.button("⚖️ Start Courtroom Simulation"):
 
                     tasks=[
                         case_analyst_agent_task,
-                        hunter_agent_task,
                         client_lawyer_task,
                         opposition_lawyer_task,
                         judge_agent_task
